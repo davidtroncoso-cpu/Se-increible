@@ -1,0 +1,157 @@
+/* ===== 1. COLORES (variables): cámbialos aquí y se actualiza toda la página ===== */
+:root {
+  --corcho: #dcd3f0;
+  --tinta: #2a2438;
+  --amarillo: #fff1a8;
+  --rosa: #ffc7d6;
+  --menta: #c3ead6;
+  --cielo: #c5dfff;
+  --blanco: #fffdf7;
+}
+
+/* ===== 2. ESTILOS GENERALES ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  color: var(--tinta);
+  background-color: var(--corcho);
+  line-height: 1.5;
+  text-align: center;
+  transition: background-color 0.6s;
+}
+
+h1, h2 { font-family: "Caveat Brush", cursive; font-weight: 400; margin: 0; }
+
+/* ===== FONDOS SEGÚN LA HORA (la clase la pone script.js) ===== */
+body.dia {
+  background-color: #bdf0df;
+  background-image: url("fondo-dia.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.noche {
+  background-color: #10163a;
+  background-image: url("fondo-noche.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--blanco);
+}
+
+/* Mientras la persona escribe: fondo liso y tranquilo */
+body.escribiendo { background-image: none; }
+
+/* Estas cajas siempre mantienen el texto oscuro, aunque sea de noche */
+header, .portada, .nota, .publicar, .ayuda { color: var(--tinta); }
+
+/* ===== 3. BARRA SUPERIOR ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background: var(--blanco);
+  border-bottom: 3px solid var(--tinta);
+}
+.logo { font-family: "Caveat Brush", cursive; font-size: 2rem; }
+nav a { margin-left: 20px; color: var(--tinta); text-decoration: none; font-weight: 700; }
+nav a:hover { text-decoration: underline; }
+
+/* ===== 4. PORTADA ===== */
+.portada {
+  padding: 40px 32px;
+  max-width: 760px;
+  margin: 32px auto 0;
+  background: rgba(255, 253, 247, 0.92);
+  border: 3px solid var(--tinta);
+}
+.portada h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1; }
+.portada p { font-size: 1.15rem; max-width: 46ch; margin: 16px auto 0; }
+
+/* ===== 5. FORMULARIO PARA PUBLICAR ===== */
+.publicar {
+  background: var(--blanco);
+  border: 3px solid var(--tinta);
+  padding: 20px;
+  margin: 24px auto;
+  max-width: 560px;
+  transform: rotate(-1deg);
+}
+.publicar h2 { font-size: 1.6rem; margin-bottom: 8px; }
+textarea, select, input {
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  border: 2px solid var(--tinta);
+  background: #fff;
+  margin-bottom: 10px;
+}
+textarea { min-height: 90px; resize: vertical; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 18px;
+  border: 2px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--blanco);
+  cursor: pointer;
+}
+button:hover { background: #4a3f66; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid #1b6bff;
+  outline-offset: 2px;
+}
+
+/* ===== 6. MURO DE NOTAS ===== */
+.muro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 24px 32px 64px;
+  align-items: flex-start;
+  justify-content: center;
+}
+.nota {
+  width: 280px;
+  padding: 20px;
+  box-shadow: 3px 5px 0 rgba(42, 36, 56, 0.25);
+}
+/* Cada nota tiene un color y una inclinación distinta */
+.nota:nth-child(4n+1) { background: var(--amarillo); transform: rotate(-2deg); }
+.nota:nth-child(4n+2) { background: var(--rosa);     transform: rotate(1.5deg); margin-top: 18px; }
+.nota:nth-child(4n+3) { background: var(--menta);    transform: rotate(-1deg); }
+.nota:nth-child(4n+4) { background: var(--cielo);    transform: rotate(2deg); margin-top: 10px; }
+
+.categoria { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+.texto { font-size: 1.1rem; margin: 0 0 14px; }
+
+.mensajes { margin: 0 0 12px; padding-left: 0; list-style: none; }
+.mensajes li { margin-bottom: 6px; }
+
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.acciones button { padding: 6px 10px; font-size: 0.9rem; }
+.reportar { background: transparent; color: var(--tinta); }
+.reportar:hover { background: rgba(42, 36, 56, 0.12); }
+
+/* ===== 7. AYUDA Y PIE DE PÁGINA ===== */
+.ayuda {
+  background: var(--blanco);
+  border: 3px solid var(--tinta);
+  padding: 20px;
+  margin: 0 auto 32px;
+  max-width: 560px;
+}
+footer { padding: 20px 32px; background: var(--tinta); color: var(--blanco); }
+
+/* ===== 8. CELULAR: ajustes para pantallas pequeñas ===== */
+@media (max-width: 600px) {
+  header { padding: 12px 16px; flex-direction: column; gap: 8px; }
+  .portada, .muro { padding-left: 16px; padding-right: 16px; }
+  .publicar, .ayuda { margin-left: 16px; margin-right: 16px; }
+  .nota { width: 100%; }
+}

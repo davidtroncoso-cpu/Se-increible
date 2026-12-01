@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sé Increíble</title>
+
+  <!-- Tipografías de Google Fonts: una para títulos, otra para leer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Conecta el archivo de estilos (CSS) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ===== BARRA SUPERIOR ===== -->
+  <header>
+    <div class="logo">Sé Increíble</div>
+    <nav>
+      <a href="#muro">Comunidad</a>
+      <a href="#publicar">Publicar</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+  </header>
+
+  <!-- ===== PORTADA ===== -->
+  <section class="portada">
+    <h1>Puedes expresarte como desees. Sueltalo.</h1>
+    <p>Describe lo que te aflige. ¿Que te esta haciendo sentir inseguro?. Otras personas te dejaran un mensaje que vale la pena guardar, o al menos leer.</p>
+  </section>
+
+  <!-- ===== FORMULARIO PARA PUBLICAR ===== -->
+  <section class="publicar" id="publicar">
+    <h2>Cuéntanos qué sientes</h2>
+    <textarea id="nuevoTexto" placeholder="Hoy me siento inseguro de..."></textarea>
+    <select id="nuevaCategoria">
+      <option>Imagen corporal</option>
+      <option>Trabajo o estudios</option>
+      <option>Amistades</option>
+      <option>Familia</option>
+      <option>Otro</option>
+    </select>
+    <button id="botonPublicar">Publicar de forma anónima</button>
+  </section>
+
+  <!-- ===== MURO DE NOTAS (aquí aparecen las publicaciones) ===== -->
+  <section class="muro" id="muro"></section>
+
+  <!-- ===== AYUDA ===== -->
+  <section class="ayuda" id="ayuda">
+    <h2>Si necesitas hablar con alguien ahora</h2>
+    <p>Esta comunidad no reemplaza la ayuda profesional. Si estás pasando un momento muy difícil, busca apoyo en tu país. (Aquí irán los números de ayuda.)</p>
+  </section>
+
+  <footer>Sé Increíble · seincreible.com</footer>
+
+  <!-- Conecta el archivo de JavaScript (va al final para que el HTML cargue primero) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
