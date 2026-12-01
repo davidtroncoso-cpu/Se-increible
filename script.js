@@ -89,7 +89,7 @@ dibujarMuro();
 
 // 5. Cambia la textura del fondo según la hora (día o noche)
 function aplicarTextura() {
-  const hora = new Date().getHours();   // para probar, cambia por: const hora = 22;
+  const hora = 22;   // para probar, cambia por: const hora = 22;
   const momento = (hora >= 6 && hora < 19) ? "dia" : "noche";
 
   document.body.classList.remove("dia", "noche");
